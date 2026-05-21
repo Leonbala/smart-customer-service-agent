@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能客服工作台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.4-4.4"/><circle cx="11" cy="11" r="7"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    </svg>
+
+    <main class="service-app">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark">J</div>
+          <div>
+            <div class="brand-title">智能客服工作台</div>
+            <div class="brand-subtitle">电商售后 Agent 演示页</div>
+          </div>
+        </div>
+        <label class="global-search">
+          <svg><use href="#i-search"></use></svg>
+          <input id="globalSearch" type="search" placeholder="搜索订单号、商品、问题关键词" />
+        </label>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="消息提醒"><svg><use href="#i-bell"></use></svg></button>
+          <button class="operator-pill"><span class="online-dot"></span> 客服席位 08</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="left-rail">
+          <section class="customer-strip">
+            <div class="avatar"><svg><use href="#i-user"></use></svg></div>
+            <div>
+              <strong>李女士</strong>
+              <span>PLUS 会员 · 上海</span>
+            </div>
+          </section>
+
+          <nav class="scene-tabs" aria-label="客服场景">
+            <button class="scene-tab active" data-scene="售后处理">售后</button>
+            <button class="scene-tab" data-scene="物流追踪">物流</button>
+            <button class="scene-tab" data-scene="发票咨询">发票</button>
+            <button class="scene-tab" data-scene="价格保护">价保</button>
+          </nav>
+
+          <section class="rail-section">
+            <div class="section-title">
+              <span>最近订单</span>
+              <small id="orderCount">3 单</small>
+            </div>
+            <div class="order-list" id="orderList">
+              <button class="order-card selected" data-order="202605210881">
+                <img src="assets/phone.png" alt="旗舰手机缩略图" />
+                <span>
+                  <strong>旗舰手机 Pro</strong>
+                  <em>202605210881 · 待签收</em>
+                </span>
+              </button>
+              <button class="order-card" data-order="202605180226">
+                <img src="assets/package.png" alt="配送包裹缩略图" />
+                <span>
+                  <strong>家用清洁套装</strong>
+                  <em>202605180226 · 运输中</em>
+                </span>
+              </button>
+              <button class="order-card" data-order="202605160719">
+                <img src="assets/headset.png" alt="智能设备缩略图" />
+                <span>
+                  <strong>蓝牙降噪耳机</strong>
+                  <em>202605160719 · 已完成</em>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section class="rail-section compact">
+            <div class="section-title">
+              <span>服务指标</span>
+              <small>实时</small>
+            </div>
+            <div class="metric-grid">
+              <div><strong>94%</strong><span>一次解决</span></div>
+              <div><strong>18s</strong><span>首响</span></div>
+              <div><strong>4.8</strong><span>评分</span></div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="chat-head">
+            <div>
+              <span class="status-badge">AI 优先接待</span>
+              <h1 id="sceneTitle">售后处理</h1>
+            </div>
+            <button class="handoff-button" id="handoffBtn">
+              <svg><use href="#i-phone"></use></svg>
+              人工接入
+            </button>
+          </div>
+
+          <div class="notice-row">
+            <svg><use href="#i-shield"></use></svg>
+            <span>已识别订单、物流和会员权益，敏感信息自动脱敏。</span>
+          </div>
+
+          <div class="chat-stream" id="chatStream" aria-live="polite">
+            <article class="message agent">
+              <img src="assets/headset.png" alt="" />
+              <div class="bubble">
+                <div class="message-meta">智能客服 · 09:28</div>
+                <p>您好，我是智能客服助手。已为您定位到订单 202605210881，当前包裹正在同城配送，可直接处理物流催促、退换货、补发票和价保。</p>
+                <div class="suggestion-row">
+                  <button data-prompt="帮我催一下物流">催物流</button>
+                  <button data-prompt="我想申请退货退款">退货退款</button>
+                  <button data-prompt="这个订单能开发票吗">开发票</button>
+                </div>
+              </div>
+            </article>
+            <article class="message user">
+              <div class="bubble">
+                <div class="message-meta">用户 · 09:29</div>
+                <p>今天显示待签收，但我一直没收到电话。</p>
+              </div>
+            </article>
+            <article class="message agent">
+              <img src="assets/headset.png" alt="" />
+              <div class="bubble">
+                <div class="message-meta">智能客服 · 09:29</div>
+                <p>我查到配送员已在 09:10 出站，预计 2 小时内送达。可以为您一键备注“送达前电话联系”，并同步发起配送催办。</p>
+                <div class="action-card">
+                  <strong>推荐动作</strong>
+                  <span>备注电话联系 · 催办配送站 · 保留短信凭证</span>
+                  <button data-prompt="帮我备注送达前电话联系，并催一下配送站">立即处理</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="composer">
+            <div class="quick-ask" id="quickAsk">
+              <button data-prompt="包裹超过预计时间怎么办">包裹超时</button>
+              <button data-prompt="我要修改收货地址">改地址</button>
+              <button data-prompt="可以申请价保吗">申请价保</button>
+              <button data-prompt="我要联系人工客服">联系人工</button>
+            </div>
+            <div class="input-line">
+              <button class="icon-button" aria-label="上传凭证"><svg><use href="#i-upload"></use></svg></button>
+              <button class="icon-button" aria-label="语音输入"><svg><use href="#i-mic"></use></svg></button>
+              <textarea id="messageInput" rows="1" placeholder="输入用户问题或客服回复"></textarea>
+              <button class="send-button" id="sendBtn">
+                <svg><use href="#i-send"></use></svg>
+                发送
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-rail">
+          <section class="detail-panel">
+            <div class="section-title">
+              <span>订单信息</span>
+              <small id="orderStatus">待签收</small>
+            </div>
+            <div class="product-line">
+              <img id="detailImage" src="assets/phone.png" alt="商品缩略图" />
+              <div>
+                <strong id="detailName">旗舰手机 Pro</strong>
+                <span id="detailOrder">订单 202605210881</span>
+                <em id="detailPrice">¥ 4,699.00</em>
+              </div>
+            </div>
+            <div class="info-list">
+              <div><span>收货人</span><strong>李女士 138****5261</strong></div>
+              <div><span>会员权益</span><strong>7 天无理由 · 极速退款</strong></div>
+              <div><span>服务单</span><strong id="ticketState">未创建</strong></div>
+            </div>
+          </section>
+
+          <section class="detail-panel">
+            <div class="section-title">
+              <span>物流节点</span>
+              <small>同城配送</small>
+            </div>
+            <ol class="timeline">
+              <li class="done"><strong>09:10</strong><span>配送员已出站</span></li>
+              <li class="active"><strong>预计 11:30</strong><span>送达前电话联系</span></li>
+              <li><strong>待更新</strong><span>用户签收或异常反馈</span></li>
+            </ol>
+          </section>
+
+          <section class="detail-panel">
+            <div class="section-title">
+              <span>Agent 建议</span>
+              <small>置信度 92%</small>
+            </div>
+            <div class="assistant-actions" id="assistantActions">
+              <button data-prompt="帮我生成一段安抚用户的话术">
+                <svg><use href="#i-message"></use></svg>
+                生成安抚话术
+              </button>
+              <button data-prompt="帮我催办配送站并记录处理结果">
+                <svg><use href="#i-truck"></use></svg>
+                催办配送站
+              </button>
+              <button data-prompt="创建售后服务单">
+                <svg><use href="#i-box"></use></svg>
+                创建服务单
+              </button>
+            </div>
+          </section>
+
+          <section class="detail-panel">
+            <div class="section-title">
+              <span>满意度</span>
+              <small id="scoreText">待评价</small>
+            </div>
+            <div class="rating-row" id="ratingRow">
+              <button aria-label="1 星"><svg><use href="#i-star"></use></svg></button>
+              <button aria-label="2 星"><svg><use href="#i-star"></use></svg></button>
+              <button aria-label="3 星"><svg><use href="#i-star"></use></svg></button>
+              <button aria-label="4 星"><svg><use href="#i-star"></use></svg></button>
+              <button aria-label="5 星"><svg><use href="#i-star"></use></svg></button>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
